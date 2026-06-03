@@ -1,0 +1,229 @@
+Month,Date,Data Type,Usage (GB)
+Nov–Dec,Nov 17,Residential Data,17.0
+Nov–Dec,Nov 18,Residential Data,13.0
+Nov–Dec,Nov 19,Residential Data,6.9
+Nov–Dec,Nov 20,Residential Data,12.0
+Nov–Dec,Nov 21,Residential Data,10.0
+Nov–Dec,Nov 22,Residential Data,6.6
+Nov–Dec,Nov 23,Residential Data,17.0
+Nov–Dec,Nov 24,Residential Data,23.0
+Nov–Dec,Nov 25,Residential Data,13.0
+Nov–Dec,Nov 26,Residential Data,19.0
+Nov–Dec,Nov 27,Residential Data,14.0
+Nov–Dec,Nov 28,Residential Data,16.0
+Nov–Dec,Nov 29,Residential Data,11.0
+Nov–Dec,Nov 30,Residential Data,22.0
+Nov–Dec,Dec 1,Residential Data,12.0
+Nov–Dec,Dec 2,Residential Data,14.0
+Nov–Dec,Dec 3,Residential Data,15.0
+Nov–Dec,Dec 4,Residential Data,13.0
+Nov–Dec,Dec 5,Residential Data,15.0
+Nov–Dec,Dec 6,Residential Data,19.0
+Nov–Dec,Dec 7,Residential Data,20.0
+Nov–Dec,Dec 8,Residential Data,14.0
+Nov–Dec,Dec 9,Residential Data,10.0
+Nov–Dec,Dec 10,Residential Data,14.0
+Nov–Dec,Dec 11,Residential Data,9.8
+Nov–Dec,Dec 12,Residential Data,14.0
+Nov–Dec,Dec 13,Residential Data,22.0
+Nov–Dec,Dec 14,Residential Data,45.0
+Nov–Dec,Dec 15,Residential Data,33.0
+Nov–Dec,Dec 16,Residential Data,9.9
+Dec–Jan,Dec 17,Residential Data,19.0
+Dec–Jan,Dec 18,Residential Data,22.0
+Dec–Jan,Dec 19,Residential Data,14.0
+Dec–Jan,Dec 20,Residential Data,14.0
+Dec–Jan,Dec 21,Residential Data,25.0
+Dec–Jan,Dec 22,Residential Data,17.0
+Dec–Jan,Dec 23,Residential Data,20.0
+Dec–Jan,Dec 24,Residential Data,19.0
+Dec–Jan,Dec 25,Residential Data,12.0
+Dec–Jan,Dec 26,Residential Data,26.0
+Dec–Jan,Dec 27,Residential Data,23.0
+Dec–Jan,Dec 28,Residential Data,20.0
+Dec–Jan,Dec 29,Residential Data,20.0
+Dec–Jan,Dec 30,Residential Data,35.0
+Dec–Jan,Dec 31,Residential Data,24.0
+Dec–Jan,Jan 1,Residential Data,16.0
+Dec–Jan,Jan 2,Residential Data,18.0
+Dec–Jan,Jan 3,Residential Data,34.0
+Dec–Jan,Jan 4,Residential Data,26.0
+Dec–Jan,Jan 5,Residential Data,21.0
+Dec–Jan,Jan 6,Residential Data,21.0
+Dec–Jan,Jan 7,Residential Data,8.1
+Dec–Jan,Jan 8,Residential Data,20.0
+Dec–Jan,Jan 9,Residential Data,14.0
+Dec–Jan,Jan 10,Residential Data,16.0
+Dec–Jan,Jan 11,Residential Data,9.0
+Dec–Jan,Jan 12,Residential Data,7.1
+Dec–Jan,Jan 13,Residential Data,11.0
+Dec–Jan,Jan 14,Residential Data,8.3
+Dec–Jan,Jan 15,Residential Data,6.4
+Dec–Jan,Jan 16,Residential Data,2.5
+Jan–Feb,Jan 17,Residential Data,12.0
+Jan–Feb,Jan 18,Residential Data,5.9
+Jan–Feb,Jan 19,Residential Data,7.4
+Jan–Feb,Jan 20,Residential Data,7.3
+Jan–Feb,Jan 21,Residential Data,6.5
+Jan–Feb,Jan 22,Residential Data,14.0
+Jan–Feb,Jan 23,Residential Data,8.7
+Jan–Feb,Jan 24,Residential Data,12.0
+Jan–Feb,Jan 25,Residential Data,13.0
+Jan–Feb,Jan 26,Residential Data,7.9
+Jan–Feb,Jan 27,Residential Data,12.0
+Jan–Feb,Jan 28,Residential Data,5.9
+Jan–Feb,Jan 29,Residential Data,7.1
+Jan–Feb,Jan 30,Residential Data,8.8
+Jan–Feb,Jan 31,Residential Data,14.0
+Jan–Feb,Feb 1,Residential Data,4.6
+Jan–Feb,Feb 2,Residential Data,6.9
+Jan–Feb,Feb 3,Residential Data,5.7
+Jan–Feb,Feb 4,Residential Data,4.4
+Jan–Feb,Feb 5,Residential Data,4.0
+Jan–Feb,Feb 6,Residential Data,3.0
+Jan–Feb,Feb 7,Residential Data,9.1
+Jan–Feb,Feb 8,Residential Data,2.4
+Jan–Feb,Feb 9,Residential Data,0.9
+Jan–Feb,Feb 10,Residential Data,1.2
+Jan–Feb,Feb 11,Residential Data,7.8
+Jan–Feb,Feb 12,Residential Data,4.1
+Jan–Feb,Feb 13,Residential Data,8.8
+Jan–Feb,Feb 14,Residential Data,4.2
+Jan–Feb,Feb 15,Residential Data,2.4
+Jan–Feb,Feb 16,Residential Data,4.3
+Feb–Mar,Feb 17,Residential Data,2.6
+Feb–Mar,Feb 18,Residential Data,7.1
+Feb–Mar,Feb 19,Residential Data,3.9
+Feb–Mar,Feb 20,Residential Data,5.0
+Feb–Mar,Feb 21,Residential Data,2.1
+Feb–Mar,Feb 22,Residential Data,5.0
+Feb–Mar,Feb 23,Residential Data,1.9
+Feb–Mar,Feb 24,Residential Data,5.1
+Feb–Mar,Feb 25,Residential Data,3.4
+Feb–Mar,Feb 26,Residential Data,3.0
+Feb–Mar,Feb 27,Residential Data,4.0
+Feb–Mar,Feb 28,Residential Data,3.9
+Feb–Mar,Mar 1,Residential Data,2.5
+Feb–Mar,Mar 2,Residential Data,6.7
+Feb–Mar,Mar 3,Residential Data,2.3
+Feb–Mar,Mar 4,Residential Data,2.4
+Feb–Mar,Mar 5,Residential Data,4.6
+Feb–Mar,Mar 6,Residential Data,2.2
+Feb–Mar,Mar 7,Residential Data,3.5
+Feb–Mar,Mar 8,Residential Data,2.8
+Feb–Mar,Mar 9,Residential Data,3.2
+Feb–Mar,Mar 10,Residential Data,2.2
+Feb–Mar,Mar 11,Residential Data,1.3
+Feb–Mar,Mar 12,Residential Data,1.9
+Feb–Mar,Mar 13,Residential Data,3.5
+Feb–Mar,Mar 14,Residential Data,0.9
+Feb–Mar,Mar 15,Residential Data,1.9
+Feb–Mar,Mar 16,Residential Data,2.5
+Mar–Apr,Mar 17,Residential Data,5.8
+Mar–Apr,Mar 18,Residential Data,5.5
+Mar–Apr,Mar 19,Residential Data,6.0
+Mar–Apr,Mar 20,Residential Data,2.6
+Mar–Apr,Mar 21,Residential Data,7.5
+Mar–Apr,Mar 22,Residential Data,13.0
+Mar–Apr,Mar 23,Residential Data,12.0
+Mar–Apr,Mar 24,Residential Data,8.7
+Mar–Apr,Mar 25,Residential Data,15.0
+Mar–Apr,Mar 26,Residential Data,11.0
+Mar–Apr,Mar 27,Residential Data,15.0
+Mar–Apr,Mar 28,Residential Data,7.1
+Mar–Apr,Mar 29,Residential Data,16.0
+Mar–Apr,Mar 30,Residential Data,14.0
+Mar–Apr,Mar 31,Residential Data,15.0
+Mar–Apr,Apr 1,Residential Data,30.0
+Mar–Apr,Apr 2,Residential Data,19.0
+Mar–Apr,Apr 3,Residential Data,23.0
+Mar–Apr,Apr 4,Residential Data,26.0
+Mar–Apr,Apr 5,Residential Data,26.0
+Mar–Apr,Apr 6,Residential Data,33.0
+Mar–Apr,Apr 7,Residential Data,21.0
+Mar–Apr,Apr 8,Residential Data,17.0
+Mar–Apr,Apr 9,Residential Data,17.0
+Mar–Apr,Apr 10,Residential Data,13.0
+Mar–Apr,Apr 11,Residential Data,4.6
+Mar–Apr,Apr 12,Residential Data,10.0
+Mar–Apr,Apr 13,Residential Data,16.0
+Mar–Apr,Apr 14,Residential Data,14.0
+Mar–Apr,Apr 15,Residential Data,17.0
+Mar–Apr,Apr 16,Residential Data,12.0
+Apr–May,Apr 17,Residential Data,23.0
+Apr–May,Apr 18,Residential Data,19.0
+Apr–May,Apr 19,Residential Data,9.4
+Apr–May,Apr 20,Residential Data,16.0
+Apr–May,Apr 21,Residential Data,14.0
+Apr–May,Apr 22,Residential Data,17.0
+Apr–May,Apr 23,Residential Data,16.0
+Apr–May,Apr 24,Residential Data,20.0
+Apr–May,Apr 25,Residential Data,16.0
+Apr–May,Apr 26,Residential Data,21.0
+Apr–May,Apr 27,Residential Data,12.0
+Apr–May,Apr 28,Residential Data,13.0
+Apr–May,Apr 29,Residential Data,14.0
+Apr–May,Apr 30,Residential Data,9.6
+Apr–May,May 1,Residential Data,12.0
+Apr–May,May 2,Residential Data,15.0
+Apr–May,May 3,Residential Data,13.0
+Apr–May,May 4,Residential Data,13.0
+Apr–May,May 5,Residential Data,7.1
+Apr–May,May 6,Residential Data,8.5
+Apr–May,May 7,Residential Data,19.0
+Apr–May,May 8,Residential Data,15.0
+Apr–May,May 9,Residential Data,14.0
+Apr–May,May 10,Residential Data,4.9
+Apr–May,May 11,Residential Data,17.0
+Apr–May,May 12,Residential Data,22.0
+Apr–May,May 13,Residential Data,21.0
+Apr–May,May 14,Residential Data,5.9
+Apr–May,May 15,Residential Data,22.0
+Apr–May,May 16,Residential Data,29.0
+May–Jun,May 17,Residential Data,45.0
+May–Jun,May 18,Residential Data,9.8
+May–Jun,May 19,Residential Data,16.0
+May–Jun,May 20,Residential Data,18.0
+May–Jun,May 21,Residential Data,24.0
+May–Jun,May 22,Residential Data,31.0
+May–Jun,May 23,Residential Data,18.0
+May–Jun,May 24,Residential Data,22.0
+May–Jun,May 25,Residential Data,8.0
+May–Jun,May 26,Residential Data,9.3
+May–Jun,May 27,Residential Data,16.0
+May–Jun,May 28,Residential Data,21.0
+May–Jun,May 29,Residential Data,25.0
+May–Jun,May 30,Residential Data,32.0
+May–Jun,May 31,Residential Data,13.0
+May–Jun,Jun 1,Residential Data,16.0
+May–Jun,Jun 2,Residential Data,26.0
+Current,Day 1,Residential Data (estimated),40.0
+Current,Day 2,Residential Data (estimated),8.64
+Current,Day 3,Residential Data (estimated),14.08
+Current,Day 4,Residential Data (estimated),16.0
+Current,Day 5,Residential Data (estimated),21.44
+Current,Day 6,Residential Data (estimated),27.52
+Current,Day 7,Residential Data (estimated),15.68
+Current,Day 8,Residential Data (estimated),19.2
+Current,Day 9,Residential Data (estimated),7.04
+Current,Day 10,Residential Data (estimated),8.32
+Current,Day 11,Residential Data (estimated),14.72
+Current,Day 12,Residential Data (estimated),18.56
+Current,Day 13,Residential Data (estimated),22.08
+Current,Day 14,Residential Data (estimated),28.48
+Current,Day 15,Residential Data (estimated),11.84
+Current,Day 16,Residential Data (estimated),14.4
+Current,Day 17,Residential Data (estimated),22.72
+Current,Day 1,Residential Data (estimated),40.32
+Current,Day 3,Residential Data (estimated),14.4
+Current,Day 4,Residential Data (estimated),16.32
+Current,Day 5,Residential Data (estimated),21.76
+Current,Day 8,Residential Data (estimated),19.52
+Current,Day 13,Residential Data (estimated),22.4
+Current,Day 14,Residential Data (estimated),28.8
+Current,Day 17,Residential Data (estimated),23.36
+May–Jun,Jun 2,Residential Data,27.0
+May–Jun,Jun 2,Residential Data,33.0
+Current,Day 17,Residential Data (estimated),29.12
+May–Jun,Jun 2,Residential Data,35.0
+May–Jun,Jun 3,Residential Data,0.2

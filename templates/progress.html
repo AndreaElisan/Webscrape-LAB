@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scraping in Progress — Starlink Data Usage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #000000;
+            color: #e2e2e2;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .container {
+            background: #111111;
+            border: 1px solid #333333;
+            border-radius: 4px;
+            padding: 48px 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 {
+            font-family: 'Public Sans', sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            line-height: 32px;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+        .status {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 16px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #8e909d;
+            margin-bottom: 32px;
+        }
+        .progress-wrapper {
+            background: #1f1f1f;
+            border: 1px solid #333333;
+            border-radius: 2px;
+            height: 20px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+        .progress-bar {
+            height: 100%;
+            background: #0B3D91;
+            width: 0%;
+            border-radius: 2px;
+            transition: width 0.5s ease;
+        }
+        .progress-wrapper.secondary {
+            height: 6px;
+            border-radius: 2px;
+            margin-bottom: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .progress-wrapper.secondary.visible {
+            opacity: 1;
+        }
+        .progress-bar.secondary {
+            background: #288BFF;
+            border-radius: 2px;
+        }
+        .percent {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 20px;
+            letter-spacing: 0.05em;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+        .sub-percent {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 16px;
+            letter-spacing: 0.05em;
+            color: #288BFF;
+            margin-bottom: 20px;
+            min-height: 16px;
+        }
+        .step {
+            font-size: 14px;
+            line-height: 20px;
+            color: #c4c6d3;
+            min-height: 20px;
+        }
+        .spinner {
+            width: 32px; height: 32px;
+            border: 2px solid #1f1f1f;
+            border-top-color: #288BFF;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 24px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .done { display: none; }
+        .error { color: #FC3D21; }
+        .btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 20px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            background: #0B3D91;
+            color: #ffffff;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            transition: background 0.2s ease;
+        }
+        .btn:hover { background: #144db5; }
+        .code-form {
+            display: none;
+            margin-top: 24px;
+            padding: 20px;
+            background: #1f1f1f;
+            border: 1px solid #333333;
+            border-radius: 4px;
+        }
+        .code-form input {
+            width: 100%;
+            padding: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 16px;
+            text-align: center;
+            letter-spacing: 4px;
+            background: #000000;
+            color: #e2e2e2;
+            border: 1px solid #333333;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            outline: none;
+        }
+        .code-form input:focus {
+            border-color: #288BFF;
+            border-width: 2px;
+        }
+        .code-form .btn {
+            width: 100%;
+            margin-top: 0;
+        }
+        .code-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 16px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #8e909d;
+            margin-bottom: 12px;
+        }
+        .hint {
+            font-size: 12px;
+            line-height: 16px;
+            color: #8e909d;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="running">
+            <div class="spinner" id="spinner"></div>
+            <h1>Scraping Data...</h1>
+            <p class="status" id="statusText">Telemetry Extraction in Progress</p>
+            <div class="progress-wrapper">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="percent" id="percentText">0%</div>
+            <div class="progress-wrapper secondary" id="subProgressWrapper">
+                <div class="progress-bar secondary" id="subProgressBar"></div>
+            </div>
+            <div class="sub-percent" id="subPercentText"></div>
+            <div class="step" id="stepText">Initializing...</div>
+
+            <div class="code-form" id="codeForm">
+                <p class="code-label">Verification Code Required</p>
+                <input type="text" id="codeInput" placeholder="123456" maxlength="10" autocomplete="one-time-code">
+                <button class="btn" id="submitCodeBtn">Submit Code</button>
+                <p class="hint">Or leave blank and click Submit to skip verification.</p>
+            </div>
+        </div>
+
+        <div id="done" class="done">
+            <h1>Scraping Complete</h1>
+            <p class="status">Your data has been successfully extracted and saved.</p>
+            <a href="/results" class="btn">View Results</a>
+        </div>
+
+        <div id="error" class="done">
+            <h1 class="error">Scraping Failed</h1>
+            <p class="status" id="errorText"></p>
+            <a href="/" class="btn">Try Again</a>
+        </div>
+    </div>
+
+    <script>
+        const progressBar = document.getElementById('progressBar');
+        const percentText = document.getElementById('percentText');
+        const stepText = document.getElementById('stepText');
+        const runningDiv = document.getElementById('running');
+        const doneDiv = document.getElementById('done');
+        const errorDiv = document.getElementById('error');
+        const errorText = document.getElementById('errorText');
+        const codeForm = document.getElementById('codeForm');
+        const codeInput = document.getElementById('codeInput');
+        const submitCodeBtn = document.getElementById('submitCodeBtn');
+        const spinner = document.getElementById('spinner');
+        const statusText = document.getElementById('statusText');
+        const subProgressWrapper = document.getElementById('subProgressWrapper');
+        const subProgressBar = document.getElementById('subProgressBar');
+        const subPercentText = document.getElementById('subPercentText');
+        let codeSubmitted = false;
+
+        submitCodeBtn.addEventListener('click', () => {
+            const code = codeInput.value.trim();
+            fetch('/submit_code', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ code: code })
+            })
+            .then(r => r.json())
+            .then(() => {
+                codeSubmitted = true;
+                codeForm.style.display = 'none';
+                spinner.style.display = 'block';
+                statusText.textContent = 'Telemetry Extraction in Progress';
+            })
+            .catch(() => {
+                stepText.textContent = 'Failed to send code. Retrying...';
+            });
+        });
+
+        function pollStatus() {
+            fetch('/scrape_status')
+                .then(r => r.json())
+                .then(data => {
+                    const pct = data.percent || 0;
+                    progressBar.style.width = pct + '%';
+                    percentText.textContent = pct + '%';
+                    stepText.textContent = data.message || 'Working...';
+
+                    const subPct = data.sub_percent || 0;
+                    if (subPct > 0) {
+                        subProgressWrapper.classList.add('visible');
+                        subProgressBar.style.width = subPct + '%';
+                        subPercentText.textContent = 'Current task: ' + subPct + '%';
+                    } else {
+                        subProgressWrapper.classList.remove('visible');
+                        subPercentText.textContent = '';
+                    }
+
+                    if (data.stage === 'verification' && !codeSubmitted) {
+                        codeForm.style.display = 'block';
+                        spinner.style.display = 'none';
+                        statusText.textContent = 'Verification Required';
+                        codeInput.focus();
+                    } else if (codeSubmitted) {
+                        spinner.style.display = 'block';
+                        statusText.textContent = 'Telemetry Extraction in Progress';
+                    }
+
+                    if (data.done) {
+                        if (data.success) {
+                            runningDiv.style.display = 'none';
+                            doneDiv.style.display = 'block';
+                            setTimeout(() => window.location.href = '/results', 1500);
+                        } else {
+                            runningDiv.style.display = 'none';
+                            errorDiv.style.display = 'block';
+                            errorText.textContent = data.error || 'An error occurred.';
+                        }
+                        return;
+                    }
+                    setTimeout(pollStatus, 1000);
+                })
+                .catch(() => {
+                    stepText.textContent = 'Waiting for server...';
+                    setTimeout(pollStatus, 2000);
+                });
+        }
+
+        pollStatus();
+    </script>
+</body>
+</html>

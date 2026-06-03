@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starlink Data Usage Analytics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #000000;
+            color: #e2e2e2;
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        .bg-layer {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('/static/background-webscrape-nasaimage.png') center/cover no-repeat;
+            z-index: -2;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: -1;
+        }
+
+        .top-nav {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            border-bottom: 1px solid #333333;
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 16px;
+            height: 56px;
+        }
+
+        .top-nav a {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #c4c6d3;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: color 0.2s ease, background 0.2s ease;
+        }
+
+        .top-nav a:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding-top: 80px;
+        }
+
+        h1 {
+            font-family: 'Public Sans', sans-serif;
+            font-size: 32px;
+            font-weight: 600;
+            line-height: 40px;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 16px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #8e909d;
+            margin-bottom: 24px;
+        }
+
+        .status {
+            padding: 12px 16px;
+            border-radius: 4px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            line-height: 20px;
+            border: 1px solid;
+        }
+        .status.success { background: #1b1b1b; color: #48bb78; border-color: #333333; }
+        .status.error { background: #1b1b1b; color: #FC3D21; border-color: #333333; }
+
+        .actions { margin-bottom: 24px; display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 16px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 10px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: background 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: #0B3D91;
+            color: #ffffff;
+        }
+        .btn-primary:hover { background: #144db5; }
+        .btn-secondary {
+            background: transparent;
+            color: #e2e2e2;
+            border: 1px solid #333333;
+        }
+        .btn-secondary:hover { background: #1f1f1f; }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        .card {
+            background: #111111;
+            border: 1px solid #333333;
+            border-radius: 4px;
+            padding: 20px;
+        }
+        .card-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 24px;
+            font-weight: 500;
+            line-height: 32px;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+        .card-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 16px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #8e909d;
+        }
+        .card.peak { border-top: 3px solid #FC3D21; }
+        .card.avg { border-top: 3px solid #48bb78; }
+        .card.days { border-top: 3px solid #f39c12; }
+        .card.total { border-top: 3px solid #288BFF; }
+
+        .section {
+            background: #111111;
+            border: 1px solid #333333;
+            border-radius: 4px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .section h2 {
+            font-family: 'Public Sans', sans-serif;
+            font-size: 20px;
+            font-weight: 500;
+            line-height: 28px;
+            color: #ffffff;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #333333;
+        }
+
+        .chart-container { position: relative; height: 320px; }
+        .chart-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        @media (max-width: 900px) { .chart-grid { grid-template-columns: 1fr; } }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            line-height: 20px;
+        }
+        .data-table thead {
+            background: #0B3D91;
+            color: #ffffff;
+        }
+        .data-table th, .data-table td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid #333333;
+        }
+        .data-table tbody tr { color: #c4c6d3; }
+        .data-table tbody tr:hover { background: #1f1f1f; }
+        .data-table tbody tr:last-child td { border-bottom: none; }
+        .table-wrapper { max-height: 420px; overflow-y: auto; border-radius: 0; border: 1px solid #333333; }
+
+        .monthly-table th { text-align: center; }
+        .monthly-table td { text-align: center; }
+
+        .no-data {
+            text-align: center;
+            padding: 60px 20px;
+            color: #8e909d;
+            font-size: 16px;
+            line-height: 24px;
+        }
+    </style>
+</head>
+<body>
+        <div class="bg-layer"></div>
+    <div class="bg-overlay"></div>
+
+    <nav class="top-nav">
+        <a href="/results#monthly-total">Monthly Total</a>
+        <a href="/results#monthly-breakdown">Monthly Breakdown</a>
+        <a href="/results#raw-data">Raw Data</a>
+        <a href="/calendar">Calendar View</a>
+    </nav>
+
+    <div class="container">
+        <h1>Starlink Data Usage Analytics</h1>
+        <div class="subtitle">Telemetry Report — data_usage.csv</div>
+
+        {% if success %}
+            <div class="status success">Data extracted successfully</div>
+        {% else %}
+            <div class="status error">{{ message if message else 'Scraping failed' }}</div>
+        {% endif %}
+
+        <div class="actions">
+            <a href="/" class="btn btn-secondary">Back to Home</a>
+            {% if csv_exists %}
+                <a href="/download" class="btn btn-primary">Download CSV</a>
+                <a href="/scrape" class="btn btn-primary">Scrape Again</a>
+            {% else %}
+                <a href="/scrape" class="btn btn-primary">Try Again</a>
+            {% endif %}
+        </div>
+
+        {% if analytics %}
+        <!-- Summary Cards -->
+        <div class="cards">
+            <div class="card total">
+                <div class="card-value">{{ analytics.total_gb }} GB</div>
+                <div class="card-label">Total Usage</div>
+            </div>
+            <div class="card avg">
+                <div class="card-value">{{ analytics.avg_gb }} GB</div>
+                <div class="card-label">Avg Daily</div>
+            </div>
+            <div class="card peak">
+                <div class="card-value">{{ analytics.peak_usage }} GB</div>
+                <div class="card-label">Peak Day ({{ analytics.peak_date }})</div>
+            </div>
+            <div class="card days">
+                <div class="card-value">{{ analytics.total_records }}</div>
+                <div class="card-label">Days Recorded</div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="chart-grid">
+            <div class="section" id="monthly-total">
+                <h2>Monthly Total Usage</h2>
+                <div class="chart-container">
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+            </div>
+            <div class="section">
+                <h2>Daily Trend (First 60 Days)</h2>
+                <div class="chart-container">
+                    <canvas id="dailyChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Monthly Summary Table -->
+        <div class="section" id="monthly-breakdown">
+            <h2>Monthly Breakdown</h2>
+            <div class="table-wrapper">
+                <table class="data-table monthly-table">
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Days</th>
+                            <th>Total (GB)</th>
+                            <th>Average (GB)</th>
+                            <th>Peak (GB)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for m in analytics.monthly_summary %}
+                        <tr>
+                            <td><strong>{{ m.month }}</strong></td>
+                            <td>{{ m.days }}</td>
+                            <td>{{ m.total }}</td>
+                            <td>{{ m.average }}</td>
+                            <td>{{ m.peak }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Raw Data Table -->
+        <div class="section" id="raw-data">
+            <h2>Raw Data</h2>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Date</th>
+                            <th>Data Type</th>
+                            <th>Usage (GB)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in data %}
+                        <tr>
+                            <td>{{ row.Month }}</td>
+                            <td>{{ row.Date }}</td>
+                            <td>{{ row['Data Type'] }}</td>
+                            <td>{{ row['Usage (GB)'] if 'Usage (GB)' in row else row.Usage }} GB</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <script>
+            Chart.defaults.color = '#c4c6d3';
+            Chart.defaults.borderColor = '#333333';
+            Chart.defaults.font.family = "'Inter', sans-serif";
+
+            const monthlyCtx = document.getElementById('monthlyChart').getContext('2d');
+            new Chart(monthlyCtx, {
+                type: 'bar',
+                data: {
+                    labels: {{ analytics.chart_labels | tojson }},
+                    datasets: [{
+                        label: 'Total Usage (GB)',
+                        data: {{ analytics.chart_values | tojson }},
+                        backgroundColor: '#0B3D91',
+                        borderColor: '#144db5',
+                        borderWidth: 1,
+                        borderRadius: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#333333' }, ticks: { color: '#c4c6d3' } },
+                        x: { grid: { display: false }, ticks: { color: '#c4c6d3' } }
+                    }
+                }
+            });
+
+            const dailyCtx = document.getElementById('dailyChart').getContext('2d');
+            new Chart(dailyCtx, {
+                type: 'line',
+                data: {
+                    labels: {{ analytics.daily_labels | tojson }},
+                    datasets: [{
+                        label: 'Daily Usage (GB)',
+                        data: {{ analytics.daily_values | tojson }},
+                        borderColor: '#288BFF',
+                        backgroundColor: 'rgba(40, 139, 255, 0.1)',
+                        fill: true,
+                        tension: 0.3,
+                        pointRadius: 2,
+                        pointBackgroundColor: '#288BFF'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: '#333333' }, ticks: { color: '#c4c6d3' } },
+                        x: { grid: { display: false }, ticks: { maxTicksLimit: 10, color: '#c4c6d3' } }
+                    }
+                }
+            });
+        </script>
+
+        {% else %}
+        <div class="section no-data">
+            <p>No data available to display.</p>
+            {% if not csv_exists %}
+                <p>Please run the scraping process to extract data.</p>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

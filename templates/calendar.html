@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar View — Starlink Data Usage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #000000;
+            color: #e2e2e2;
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        .bg-layer {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('/static/background-webscrape-nasaimage.png') center/cover no-repeat;
+            z-index: -2;
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: -1;
+        }
+
+        .top-nav {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            border-bottom: 1px solid #333333;
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 16px;
+            height: 56px;
+        }
+
+        .top-nav a {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #c4c6d3;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: color 0.2s ease, background 0.2s ease;
+        }
+
+        .top-nav a:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding-top: 80px;
+        }
+
+        h1 {
+            font-family: 'Public Sans', sans-serif;
+            font-size: 32px;
+            font-weight: 600;
+            line-height: 40px;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 16px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #8e909d;
+            margin-bottom: 24px;
+        }
+
+        .actions { margin-bottom: 24px; display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 16px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 10px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: background 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: #0B3D91;
+            color: #ffffff;
+        }
+        .btn-primary:hover { background: #144db5; }
+        .btn-secondary {
+            background: transparent;
+            color: #e2e2e2;
+            border: 1px solid #333333;
+        }
+        .btn-secondary:hover { background: #1f1f1f; }
+
+        .month-section {
+            background: #111111;
+            border: 1px solid #333333;
+            border-radius: 4px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .month-title {
+            font-family: 'Public Sans', sans-serif;
+            font-size: 20px;
+            font-weight: 500;
+            line-height: 28px;
+            color: #ffffff;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #333333;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .day-header {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #8e909d;
+            text-align: center;
+            padding: 8px 4px;
+            border-bottom: 1px solid #333333;
+        }
+
+        .day-cell {
+            aspect-ratio: 1;
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 4px;
+            padding: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: space-between;
+            min-height: 70px;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .day-cell:hover {
+            border-color: #0B3D91;
+            background: #1f1f2a;
+        }
+
+        .day-cell.empty {
+            background: transparent;
+            border-color: transparent;
+            pointer-events: none;
+        }
+
+        .day-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 500;
+            color: #c4c6d3;
+        }
+
+        .day-usage {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            font-weight: 500;
+            color: #288BFF;
+            align-self: flex-end;
+        }
+
+        .day-cell.no-data .day-usage {
+            color: #555555;
+            font-size: 11px;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 60px 20px;
+            color: #8e909d;
+            font-size: 16px;
+            line-height: 24px;
+        }
+    </style>
+</head>
+<body>
+        <div class="bg-layer"></div>
+    <div class="bg-overlay"></div>
+
+    <nav class="top-nav">
+        <a href="/results#monthly-total">Monthly Total</a>
+        <a href="/results#monthly-breakdown">Monthly Breakdown</a>
+        <a href="/results#raw-data">Raw Data</a>
+        <a href="/calendar">Calendar View</a>
+    </nav>
+
+    <div class="container">
+        <h1>Calendar View</h1>
+        <div class="subtitle">Daily Usage per Month — data_usage.csv</div>
+
+        <div class="actions">
+            <a href="/" class="btn btn-secondary">Back to Home</a>
+            <a href="/results" class="btn btn-secondary">Analytics Dashboard</a>
+            {% if csv_exists %}
+                <a href="/download" class="btn btn-primary">Download CSV</a>
+            {% endif %}
+        </div>
+
+        {% if calendar_data %}
+            {% for month in calendar_data %}
+            <div class="month-section">
+                <div class="month-title">{{ month.name }}</div>
+                <div class="calendar-grid">
+                    <div class="day-header">Sun</div>
+                    <div class="day-header">Mon</div>
+                    <div class="day-header">Tue</div>
+                    <div class="day-header">Wed</div>
+                    <div class="day-header">Thu</div>
+                    <div class="day-header">Fri</div>
+                    <div class="day-header">Sat</div>
+                    {% for week in month.weeks %}
+                        {% for day in week %}
+                            {% if day %}
+                                <div class="day-cell {% if day.usage is none %}no-data{% endif %}">
+                                    <span class="day-number">{{ day.day }}</span>
+                                    {% if day.usage is not none %}
+                                        <span class="day-usage">{{ "%.1f" | format(day.usage) }} GB</span>
+                                    {% else %}
+                                        <span class="day-usage">—</span>
+                                    {% endif %}
+                                </div>
+                            {% else %}
+                                <div class="day-cell empty"></div>
+                            {% endif %}
+                        {% endfor %}
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="month-section no-data">
+                <p>No data available to display.</p>
+                {% if not csv_exists %}
+                    <p>Please run the scraping process to extract data.</p>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
